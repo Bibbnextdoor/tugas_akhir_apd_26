@@ -1,0 +1,37 @@
+# Sistem Kasir Sederhana
+
+Aplikasi console Python untuk pengelolaan stok barang, pencarian dan pengurutan katalog, transaksi penjualan dengan diskon bertingkat, serta laporan penjualan.
+
+## Instalasi
+
+```bash
+pip install prettytable pwinput
+```
+
+## Menjalankan
+
+```bash
+python main.py
+```
+
+## Akun
+
+- **Admin**: `adam` / `adam123`
+- **User (Kasir)**: `abiyyi` / `abiyyi123`, `habib` / `habib123`, atau daftar baru lewat menu **Register**
+
+## Fitur
+
+- **User (Kasir)**: Tampilkan daftar barang, cari barang (pencarian linear berdasarkan ID atau potongan nama), urutkan barang (Bubble Sort berdasarkan nama, harga, atau stok secara naik/turun), dan proses transaksi penjualan.
+- **Admin**: Seluruh fitur User ditambah laporan penjualan, tambah barang baru (ID otomatis), ubah data barang (kosongkan kolom jika tidak ingin diubah), dan hapus barang.
+- **Diskon Bertingkat**: Potongan **10%** untuk total belanja minimal Rp200.000, **5%** untuk minimal Rp100.000, dan **2%** untuk minimal Rp50.000.
+- **Keamanan Transaksi**: Validasi stok real-time saat mengisi keranjang; stok hanya berkurang setelah pembayaran lunas (input `0` saat bayar atau keranjang kosong akan membatalkan transaksi).
+- **Validasi Input**: Penanganan kesalahan otomatis menggunakan rekursi (`input_angka`), `assert`, dan `try-except` (`ValueError`, `KeyError`, `AssertionError`).
+
+## Struktur File
+
+- `main.py`: Titik masuk program dan menu utama (Login, Register, Keluar).
+- `auth.py`: Autentikasi akun (`cek_login`, `register`) dan menu pengguna (`menu_pengguna`) untuk pembatasan hak akses admin dan user.
+- `crud_barang.py`: Pengelolaan data barang (`tampil_barang`, `tambah_barang`, `ubah_barang`, `hapus_barang`), pencarian linear (`cari_barang`), dan pengurutan Bubble Sort (`urutkan_barang`).
+- `transaksi.py`: Perhitungan diskon (`hitung_diskon`), proses keranjang dan pembayaran (`transaksi_penjualan`), serta rekapitulasi pendapatan (`laporan_penjualan`).
+- `data.py`: Penyimpanan data bersama (`users`, `barang`, `riwayat`, konstanta `ATURAN_DISKON`) dan generator ID otomatis (`buat_id_baru`).
+- `utils.py`: Fungsi bantu umum untuk validasi input angka rekursif (`input_angka`) dan pembersihan layar/header menu (`header`).
